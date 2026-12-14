@@ -8,6 +8,8 @@ def validate(text):
         raise ValueError("Entry must contain 1 to 140 characters")
     if "\n" in text or "\r" in text:
         raise ValueError("Entry must be a single line")
+    if text != text.strip():
+        raise ValueError("Entry must not have leading or trailing whitespace")
     if not text.endswith("."):
         raise ValueError("Entry must end with a period")
 
